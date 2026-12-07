@@ -1,0 +1,976 @@
+{
+  "datasets": [
+    {
+      "name": "top_categories",
+      "displayName": "Top 10 Categories by Revenue",
+      "config": {
+        "source": "SELECT product_category_name_english, SUM(total_revenue) AS category_revenue FROM marketplace_catalog.team6_marketplace.gold_monthly_category_revenue GROUP BY product_category_name_english ORDER BY category_revenue DESC LIMIT 10\n",
+        "measures": [
+          {
+            "name": "category_revenue",
+            "expr": "SUM(category_revenue)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Top 10 product categories ranked by lifetime revenue",
+        "dimensions": [
+          {
+            "name": "product_category",
+            "expr": "product_category_name_english"
+          }
+        ]
+      }
+    },
+    {
+      "name": "delivery_by_state",
+      "displayName": "Delivery by State",
+      "config": {
+        "source": "marketplace_catalog.team6_marketplace.gold_delivery_by_state",
+        "measures": [
+          {
+            "name": "delivered_orders",
+            "expr": "SUM(delivered_orders)"
+          },
+          {
+            "name": "late_orders",
+            "expr": "SUM(late_orders)"
+          },
+          {
+            "name": "avg_delay_days",
+            "expr": "AVG(avg_delay_days)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          },
+          {
+            "name": "late_order_rate",
+            "expr": "SUM(late_orders) / SUM(delivered_orders)",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Delivered and late order counts and average delivery delay by customer state",
+        "dimensions": [
+          {
+            "name": "customer_state",
+            "expr": "customer_state"
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_sellers",
+      "displayName": "Top 10 Sellers by Revenue",
+      "config": {
+        "source": "SELECT seller_id, seller_city, seller_state, seller_revenue, total_orders,\n       avg_review_score, avg_delivery_delay\nFROM marketplace_catalog.team6_marketplace.gold_seller_scorecard ORDER BY seller_revenue DESC LIMIT 10\n",
+        "measures": [
+          {
+            "name": "seller_revenue",
+            "expr": "SUM(seller_revenue)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_orders",
+            "expr": "SUM(total_orders)"
+          },
+          {
+            "name": "avg_review_score",
+            "expr": "AVG(avg_review_score)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delivery_delay",
+            "expr": "AVG(avg_delivery_delay)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Top 10 sellers ranked by total revenue",
+        "dimensions": [
+          {
+            "name": "seller_id",
+            "expr": "seller_id"
+          },
+          {
+            "name": "seller_city",
+            "expr": "seller_city"
+          },
+          {
+            "name": "seller_state",
+            "expr": "seller_state"
+          }
+        ]
+      }
+    },
+    {
+      "name": "revenue_by_state",
+      "displayName": "Revenue by State",
+      "config": {
+        "source": "marketplace_catalog.team6_marketplace.gold_revenue_by_state",
+        "measures": [
+          {
+            "name": "total_revenue",
+            "expr": "SUM(total_revenue)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_orders",
+            "expr": "SUM(total_orders)"
+          },
+          {
+            "name": "total_order_items",
+            "expr": "SUM(total_order_items)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Total revenue and order counts by customer state, from the Team6 marketplace gold layer",
+        "dimensions": [
+          {
+            "name": "customer_state",
+            "expr": "customer_state"
+          }
+        ]
+      }
+    },
+    {
+      "name": "late_delivery_review",
+      "displayName": "Late Delivery Review Analysis",
+      "config": {
+        "source": "marketplace_catalog.team6_marketplace.gold_late_delivery_review_analysis",
+        "measures": [
+          {
+            "name": "order_items",
+            "expr": "SUM(order_items)"
+          },
+          {
+            "name": "average_review_score",
+            "expr": "AVG(average_review_score)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Order item counts and average review scores grouped by delivery timing category",
+        "dimensions": [
+          {
+            "name": "delivery_category",
+            "expr": "delivery_category"
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly_category_revenue",
+      "displayName": "Monthly Category Revenue",
+      "config": {
+        "source": "marketplace_catalog.team6_marketplace.gold_monthly_category_revenue",
+        "measures": [
+          {
+            "name": "total_revenue",
+            "expr": "SUM(total_revenue)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_freight",
+            "expr": "SUM(total_freight)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_orders",
+            "expr": "SUM(total_orders)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Monthly revenue and freight by product category, from the Team6 marketplace gold layer",
+        "dimensions": [
+          {
+            "name": "order_month",
+            "expr": "CAST(CONCAT(year_month, '-01') AS DATE)",
+            "format": {
+              "type": "date",
+              "dateFormat": "locale_short_month"
+            }
+          },
+          {
+            "name": "product_category",
+            "expr": "product_category_name_english"
+          }
+        ]
+      }
+    },
+    {
+      "name": "seller_scorecard",
+      "displayName": "Seller Scorecard",
+      "config": {
+        "source": "marketplace_catalog.team6_marketplace.gold_seller_scorecard",
+        "measures": [
+          {
+            "name": "seller_revenue",
+            "expr": "SUM(seller_revenue)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_orders",
+            "expr": "SUM(total_orders)"
+          },
+          {
+            "name": "avg_review_score",
+            "expr": "AVG(avg_review_score)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delivery_delay",
+            "expr": "AVG(avg_delivery_delay)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "comment": "Per-seller revenue, order volume, review score, and delivery delay from the Team6 gold layer",
+        "dimensions": [
+          {
+            "name": "seller_id",
+            "expr": "seller_id"
+          },
+          {
+            "name": "seller_city",
+            "expr": "seller_city"
+          },
+          {
+            "name": "seller_state",
+            "expr": "seller_state"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "329084ba",
+      "displayName": "Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_total_revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "revenue_by_state",
+                  "fields": [
+                    {
+                      "name": "measure(total_revenue)",
+                      "expression": "MEASURE(`total_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Revenue"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_revenue)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "revenue_by_state",
+                  "fields": [
+                    {
+                      "name": "measure(total_orders)",
+                      "expression": "MEASURE(`total_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_delivered_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_by_state",
+                  "fields": [
+                    {
+                      "name": "measure(delivered_orders)",
+                      "expression": "MEASURE(`delivered_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Delivered Orders"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(delivered_orders)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_active_sellers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "seller_scorecard",
+                  "fields": [
+                    {
+                      "name": "countdistinct(seller_id)",
+                      "expression": "COUNT(DISTINCT `seller_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Active Sellers"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(seller_id)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly_revenue_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly_category_revenue",
+                  "fields": [
+                    {
+                      "name": "order_month",
+                      "expression": "`order_month`"
+                    },
+                    {
+                      "name": "measure(total_revenue)",
+                      "expression": "MEASURE(`total_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Revenue Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "order_month",
+                  "displayName": "order_month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_revenue)",
+                  "displayName": "total_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "delivery_timing_reviews",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "late_delivery_review",
+                  "fields": [
+                    {
+                      "name": "delivery_category",
+                      "expression": "`delivery_category`"
+                    },
+                    {
+                      "name": "measure(order_items)",
+                      "expression": "MEASURE(`order_items`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Order Items by Delivery Timing"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "delivery_category",
+                  "displayName": "delivery_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(order_items)",
+                  "displayName": "order_items",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "delivery_category",
+                  "displayName": "delivery_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 3,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_by_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "revenue_by_state",
+                  "fields": [
+                    {
+                      "name": "customer_state",
+                      "expression": "`customer_state`"
+                    },
+                    {
+                      "name": "measure(total_revenue)",
+                      "expression": "MEASURE(`total_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Customer State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customer_state",
+                  "displayName": "customer_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_revenue)",
+                  "displayName": "total_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "customer_state",
+                  "displayName": "customer_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "avg_delay_by_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_by_state",
+                  "fields": [
+                    {
+                      "name": "customer_state",
+                      "expression": "`customer_state`"
+                    },
+                    {
+                      "name": "measure(avg_delay_days)",
+                      "expression": "MEASURE(`avg_delay_days`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Delivery Delay by State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customer_state",
+                  "displayName": "customer_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_delay_days)",
+                  "displayName": "avg_delay_days",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "customer_state",
+                  "displayName": "customer_state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top_categories",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "top_categories",
+                  "fields": [
+                    {
+                      "name": "product_category",
+                      "expression": "`product_category`"
+                    },
+                    {
+                      "name": "measure(category_revenue)",
+                      "expression": "MEASURE(`category_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Categories by Revenue"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product_category",
+                  "displayName": "product_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(category_revenue)",
+                  "displayName": "category_revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "product_category",
+                  "displayName": "product_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top_sellers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "top_sellers",
+                  "fields": [
+                    {
+                      "name": "seller_id",
+                      "expression": "`seller_id`"
+                    },
+                    {
+                      "name": "seller_city",
+                      "expression": "`seller_city`"
+                    },
+                    {
+                      "name": "seller_state",
+                      "expression": "`seller_state`"
+                    },
+                    {
+                      "name": "measure(seller_revenue)",
+                      "expression": "MEASURE(`seller_revenue`)"
+                    },
+                    {
+                      "name": "measure(total_orders)",
+                      "expression": "MEASURE(`total_orders`)"
+                    },
+                    {
+                      "name": "measure(avg_review_score)",
+                      "expression": "MEASURE(`avg_review_score`)"
+                    },
+                    {
+                      "name": "measure(avg_delivery_delay)",
+                      "expression": "MEASURE(`avg_delivery_delay`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Sellers by Revenue"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "seller_id"
+                  },
+                  {
+                    "fieldName": "seller_city"
+                  },
+                  {
+                    "fieldName": "seller_state"
+                  },
+                  {
+                    "fieldName": "measure(seller_revenue)"
+                  },
+                  {
+                    "fieldName": "measure(total_orders)"
+                  },
+                  {
+                    "fieldName": "measure(avg_review_score)"
+                  },
+                  {
+                    "fieldName": "measure(avg_delivery_delay)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "customer_state_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1ed59f00e1e0e85b683f7a0471fc9/datasets/01f1ed5a21621356b27784fd5231fc87_customer_state",
+                "query": {
+                  "datasetName": "revenue_by_state",
+                  "fields": [
+                    {
+                      "name": "customer_state",
+                      "expression": "`customer_state`"
+                    },
+                    {
+                      "name": "customer_state_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1ed59f00e1e0e85b683f7a0471fc9/datasets/01f1ed5a208b153181ee1fb2cd38107d_customer_state",
+                "query": {
+                  "datasetName": "delivery_by_state",
+                  "fields": [
+                    {
+                      "name": "customer_state",
+                      "expression": "`customer_state`"
+                    },
+                    {
+                      "name": "customer_state_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "title": {
+                  "value": "Customer State",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "customer_state",
+                    "queryName": "dashboards/01f1ed59f00e1e0e85b683f7a0471fc9/datasets/01f1ed5a21621356b27784fd5231fc87_customer_state"
+                  },
+                  {
+                    "fieldName": "customer_state",
+                    "queryName": "dashboards/01f1ed59f00e1e0e85b683f7a0471fc9/datasets/01f1ed5a208b153181ee1fb2cd38107d_customer_state"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
